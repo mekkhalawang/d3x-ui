@@ -1524,6 +1524,11 @@ func (s *XrayService) RestartXray(isForce bool) error {
 		return err
 	}
 
+	// Another panel on this host (stock 3x-ui / X-Panel) binds the same loopback
+	// ports; move ours before the core is asked to bind them. Kept out of
+	// GetXrayConfig so a config comparison never sees a port that moved.
+	applyLoopbackPortOverrides(xrayConfig)
+
 	process := currentXrayProcess()
 	if process != nil && process.IsRunning() {
 		configUnchanged := process.GetConfig().Equals(xrayConfig)

@@ -147,7 +147,9 @@ func (s *XrayMetricsService) discoverListen() (string, error) {
 	if parsed.Metrics == nil || strings.TrimSpace(parsed.Metrics.Listen) == "" {
 		return "", nil
 	}
-	return strings.TrimSpace(parsed.Metrics.Listen), nil
+	// Another panel on this host may have forced our metrics endpoint onto a
+	// different port; sample the one our core actually serves.
+	return effectiveMetricsListen(strings.TrimSpace(parsed.Metrics.Listen)), nil
 }
 
 type rawObsEntry struct {

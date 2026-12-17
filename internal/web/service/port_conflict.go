@@ -248,9 +248,17 @@ func (d *portConflictDetail) String() string {
 // template can't be parsed.
 const defaultXrayAPIPort = 62789
 
-// reservedAPIPort returns the port of the internal Xray API inbound declared
-// in the config template, falling back to defaultXrayAPIPort.
+// reservedAPIPort returns the port this panel's core actually binds for the
+// internal Xray API inbound: the one declared in the config template (falling
+// back to defaultXrayAPIPort), or the port it was remapped to when another
+// process already held that one.
 func reservedAPIPort() int {
+	return effectiveXrayAPIPort(templateAPIPort())
+}
+
+// templateAPIPort returns the port of the internal Xray API inbound declared
+// in the config template, falling back to defaultXrayAPIPort.
+func templateAPIPort() int {
 	tmpl, err := (&SettingService{}).GetXrayConfigTemplate()
 	if err != nil || tmpl == "" {
 		return defaultXrayAPIPort

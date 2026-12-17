@@ -204,6 +204,11 @@ var defaultValueMap = map[string]string{
 	"externalTrafficInformURI":    "",
 	"restartXrayOnClientDisable":  "true",
 	"xrayOutboundTestUrl":         "https://www.google.com/generate_204",
+	// Remaps for this panel's own Xray loopback listeners, stored as
+	// "<template value>|<chosen value>" and set only when another process
+	// (a stock 3x-ui or X-Panel on the same host) already holds the port.
+	"xrayApiPortOverride":       "",
+	"xrayMetricsListenOverride": "",
 	// Argo (Cloudflare Tunnel) integration. Quick tunnels get a random
 	// *.trycloudflare.com host per start; named tunnels are token-mode ones
 	// created in the Zero Trust dashboard.
